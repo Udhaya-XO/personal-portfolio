@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════
+   EDITORIAL PORTFOLIO THEME
+══════════════════════════════════════════════════════ */
+@layer base {
+  :root {
+    --prophet-bg:           #f9fafb;
+    --prophet-bg-alt:       #eef2f7;
+    --prophet-ink:          #152536;
+    --prophet-ink-muted:    #415466;
+    --prophet-ink-faint:    #63798a;
+    --prophet-border:       #16120b;
+    --prophet-border-muted: #c9d4df;
+    --prophet-shadow:       #16120b;
+    --prophet-accent:       #195b87;
+    --magic-gold:           #7cb1cf;
+  }
+
+  .dark {
+    --prophet-bg:           #0c1620;
+    --prophet-bg-alt:       #162533;
+    --prophet-ink:          #f4efe4;
+    --prophet-ink-muted:    #b2c5d5;
+    --prophet-ink-faint:    #8aa4b9;
+    --prophet-border:       #f4efe4;
+    --prophet-border-muted: #43566a;
+    --prophet-shadow:       #f4efe4;
+    --prophet-accent:       #8cc9f0;
+    --magic-gold:           #7cb1cf;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--prophet-bg);
+    color: var(--prophet-ink);
+    font-family: Inter, system-ui, sans-serif;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .prophet-font {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  code, pre, .mono {
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  ::selection {
+    background: var(--prophet-ink);
+    color: var(--prophet-bg);
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--prophet-bg); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--prophet-ink);
+    border-radius: 0;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   AGING NEWSPRINT NOISE OVERLAY
+══════════════════════════════════════════════════════ */
+@layer base {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    pointer-events: none;
+    z-index: 9999;
+    animation: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   REAL 3D PHYSICAL NEWSPAPER BOOK PAGE TURN STYLES
+══════════════════════════════════════════════════════ */
+@layer components {
+
+  /* 3D Book Spine Perspective Container */
+  .book-perspective {
+    perspective: 2000px;
+    transform-style: preserve-3d;
+  }
+
+  /* Physical Newspaper Page Leaf */
+  .newspaper-leaf {
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+  }
+
+  /* Page Curl Shadow Effect */
+  .page-shadow {
+    box-shadow: -25px 0 50px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Magical Video Picture Frame — NO preserve-3d/perspective to prevent diagonal clip */
+  .hp-video-frame {
+    position: relative;
+    border: 4px double var(--prophet-ink);
+    padding: 8px;
+    background: var(--prophet-bg-alt);
+    box-shadow: 6px 6px 0px var(--prophet-ink), 0 20px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  /* Harry Potter Video Animation simulation on portrait image */
+  .hp-video-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(100%) contrast(125%) brightness(95%);
+    animation: hpVideoLoop 12s ease-in-out infinite;
+    transform-origin: center center;
+    will-change: transform, filter;
+  }
+
+  @keyframes hpVideoLoop {
+    0% {
+      transform: scale(1) translate(0, 0) rotate(0deg);
+      filter: grayscale(100%) contrast(125%) brightness(95%);
+    }
+    15% {
+      transform: scale(1.04) translate(-2px, -3px) rotate(0.6deg);
+      filter: grayscale(100%) contrast(130%) brightness(102%);
+    }
+    30% {
+      transform: scale(1.02) translate(1px, 2px) rotate(-0.4deg);
+      filter: grayscale(100%) contrast(120%) brightness(92%);
+    }
+    45% {
+      transform: scale(1.06) translate(-3px, 1px) rotate(0.8deg);
+      filter: grayscale(100%) contrast(135%) brightness(105%);
+    }
+    60% {
+      transform: scale(1.03) translate(2px, -2px) rotate(-0.6deg);
+      filter: grayscale(100%) contrast(122%) brightness(96%);
+    }
+    75% {
+      transform: scale(1.05) translate(-1px, 3px) rotate(0.4deg);
+      filter: grayscale(100%) contrast(128%) brightness(100%);
+    }
+    90% {
+      transform: scale(1.01) translate(1px, -1px) rotate(-0.2deg);
+      filter: grayscale(100%) contrast(124%) brightness(94%);
+    }
+    100% {
+      transform: scale(1) translate(0, 0) rotate(0deg);
+      filter: grayscale(100%) contrast(125%) brightness(95%);
+    }
+  }
+
+  /* Film projection flicker overlay */
+  .hp-film-flicker {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.4) 100%),
+                repeating-linear-gradient(0deg, rgba(0,0,0,0.05), rgba(0,0,0,0.05) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode: overlay;
+    animation: filmFlicker 0.12s infinite;
+    z-index: 3;
+  }
+
+  @keyframes filmFlicker {
+    0% { opacity: 0.85; }
+    50% { opacity: 1; }
+    100% { opacity: 0.9; }
+  }
+
+  /* Drop Cap for newspaper editorial intro */
+  .prophet-drop-cap::first-letter {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    float: left;
+    margin-right: 0.5rem;
+    margin-top: 0.2rem;
+    font-weight: 900;
+    color: var(--prophet-ink);
+    text-shadow: 2px 2px 0px var(--prophet-bg-alt);
+  }
+
+  /* ── Bi-Directional Moving Skills Stream Track ── */
+  .skills-marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 0.75rem 0;
+    border-top: 2px solid var(--prophet-ink);
+    border-bottom: 2px solid var(--prophet-ink);
+    background-color: var(--prophet-bg-alt);
+  }
+
+  .skills-marquee-track-left {
+    display: flex;
+    width: max-content;
+    animation: marqueeLeft 28s linear infinite;
+  }
+
+  .skills-marquee-track-right {
+    display: flex;
+    width: max-content;
+    animation: marqueeRight 28s linear infinite;
+  }
+
+  .skills-marquee-container:hover .skills-marquee-track-left,
+  .skills-marquee-container:hover .skills-marquee-track-right {
+    animation-play-state: paused;
+  }
+
+  /* Moving Skill Badge Pill */
+  .moving-skill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    margin: 0 0.5rem;
+    border: 1.5px solid var(--prophet-ink);
+    background-color: var(--prophet-bg);
+    color: var(--prophet-ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0px var(--prophet-ink);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .moving-skill-badge:hover {
+    background-color: var(--prophet-ink);
+    color: var(--prophet-bg);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 4px 4px 0px var(--magic-gold);
+  }
+
+  /* 3D Perspective Card — clean lift on hover, no rotateX/rotateY to prevent clipping */
+  .prophet-card-3d {
+    background-color: var(--prophet-bg);
+    border: 2px solid var(--prophet-ink);
+    box-shadow: 6px 6px 0px var(--prophet-shadow);
+    transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease;
+  }
+
+  .prophet-card-3d:hover {
+    transform: translateY(-5px);
+    box-shadow: 10px 12px 0px var(--prophet-shadow), 0 0 18px rgba(200, 150, 50, 0.2);
+  }
+
+  /* Gazette Wax Seal / Stamp with 3D Shine */
+  .wax-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border: 2px solid var(--prophet-ink);
+    padding: 0.25rem 0.65rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background-color: var(--prophet-bg-alt);
+    color: var(--prophet-ink);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .wax-stamp:hover {
+    transform: translateY(-1px) rotate(1deg);
+    box-shadow: 2px 2px 0px var(--magic-gold);
+  }
+
+  .wax-stamp::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 1px dashed var(--prophet-ink);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* Daily Prophet Buttons with Magical Glow */
+  .btn-prophet-primary {
+    background-color: var(--prophet-ink);
+    color: var(--prophet-bg);
+    border: 2px solid var(--prophet-ink);
+    box-shadow: 4px 4px 0px var(--prophet-ink-muted);
+    font-family: 'Cinzel Decorative', 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+  }
+
+  .btn-prophet-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--magic-gold);
+  }
+
+  .btn-prophet-outline {
+    background-color: transparent;
+    color: var(--prophet-ink);
+    border: 2px solid var(--prophet-ink);
+    box-shadow: 4px 4px 0px var(--prophet-ink-muted);
+    font-family: 'Cinzel Decorative', 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+  }
+
+  .btn-prophet-outline:hover {
+    background-color: var(--prophet-ink);
+    color: var(--prophet-bg);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--magic-gold);
+  }
+
+  /* Nav Links */
+  .prophet-nav-link {
+    font-family: 'Cinzel Decorative', 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--prophet-ink-muted);
+    transition: color 0.2s ease;
+    position: relative;
+    padding-bottom: 2px;
+  }
+
+  .prophet-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--prophet-ink);
+    transition: width 0.2s ease;
+  }
+
+  .prophet-nav-link:hover,
+  .prophet-nav-link.active {
+    color: var(--prophet-ink);
+  }
+
+  .prophet-nav-link:hover::after,
+  .prophet-nav-link.active::after {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
