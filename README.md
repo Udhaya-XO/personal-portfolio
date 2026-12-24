@@ -1,6 +1,6 @@
 # Professional Portfolio | Udhaya Prasath N
 
-A responsive React portfolio for a 2026 Computer Science and Design graduate exploring cloud engineering, DevOps and business analysis. The site brings project documentation, technical skills and education together in a recruiter-friendly editorial layout.
+A responsive React portfolio for a 2026 Computer Science and Design graduate exploring full-stack development, cloud engineering, DevOps and business analysis. The site brings project documentation, technical skills and education together in a recruiter-friendly editorial layout.
 
 ## What it contains
 
