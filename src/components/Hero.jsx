@@ -36,7 +36,7 @@ export default function Hero({ onSelectPage }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex items-center justify-between py-2 mb-6 border-t-2 border-b-2 border-[var(--prophet-ink)] font-mono text-[0.65rem] sm:text-xs text-[var(--prophet-ink-muted)]">
           <span className="font-bold text-[var(--prophet-ink)]">CAREER PORTFOLIO</span>
-          <span className="hidden sm:inline uppercase tracking-widest font-semibold">CLOUD, DEVOPS & BUSINESS ANALYSIS</span>
+          <span className="hidden sm:inline uppercase tracking-widest font-semibold">FULL-STACK, CLOUD & BUSINESS ANALYSIS</span>
           <span>GRADUATE 2026</span>
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function Hero({ onSelectPage }) {
 
               {/* Drop-cap Editorial Paragraph */}
               <p className="prophet-drop-cap font-prophet text-base sm:text-lg text-[var(--prophet-ink-muted)] leading-relaxed mb-6">
-                2026 engineering graduate with AWS training and academic project experience in web development, SQL reporting and service workflows. Exploring entry-level cloud, DevOps and business analysis opportunities.
+                2026 engineering graduate with AWS training and academic project experience in web development, SQL reporting and service workflows. Exploring entry-level full-stack development, cloud, DevOps and business analysis opportunities.
               </p>
             </motion.div>
 
@@ -136,7 +136,7 @@ export default function Hero({ onSelectPage }) {
             >
               <div className="flex items-center justify-between border-b border-[var(--prophet-border-muted)] pb-2">
                 <span className="font-bold text-[var(--prophet-ink-muted)]">TITLE</span>
-                <span className="font-bold text-[var(--prophet-ink)] text-right">Cloud / DevOps & BA</span>
+                <span className="font-bold text-[var(--prophet-ink)] text-right">Full-Stack / Cloud / BA</span>
               </div>
               <div className="flex items-center justify-between border-b border-[var(--prophet-border-muted)] pb-2">
                 <span className="font-bold text-[var(--prophet-ink-muted)]">STATUS</span>
