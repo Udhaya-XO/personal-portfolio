@@ -50,4 +50,4 @@ Adapted from Udhaya Prasath N's earlier [DINO-XO/Portfolio](https://github.com/D
 
 ## Verification
 
-Source links and project file structure reviewed. Build verification depends on availability of the locked dependencies.
+Verified on 24 December 2026 from a clean checkout using Node.js 24.24.0 and npm 11.21.3. All 21 published files were read back and matched the reviewed contents. `npm ci --ignore-scripts --no-audit --no-fund` succeeded; `npm run build` passed using Vite 8.2.1, transforming 433 modules and generating the production bundle. Browser interaction and production deployment were not tested.
