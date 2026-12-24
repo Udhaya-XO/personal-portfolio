@@ -41,7 +41,7 @@ export default function About() {
               ABOUT ME
             </h2>
             <p className="font-prophet italic text-base text-[var(--prophet-ink-muted)] mt-1">
-              "2026 engineering graduate interested in cloud, DevOps and business analysis."
+              "2026 engineering graduate interested in full-stack development, cloud, DevOps and business analysis."
             </p>
           </motion.div>
 
