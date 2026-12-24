@@ -15,7 +15,7 @@ const marqueeRow1 = [
 
 const marqueeRow2 = [
   'CLOUD & BUSINESS ANALYSIS', '⚡', 'FRONTEND ARCHITECTURE', '⚡', 'DATABASE DESIGN', '⚡',
-  'OPEN TO WORK', '⚡', 'BENGALURU / COIMBATORE', '⚡', 'SPRING BOOT REST API', '⚡',
+  'OPEN TO WORK', '⚡', 'CLOUD NETWORKING', '⚡', 'SPRING BOOT REST API', '⚡',
   'CLOUD & BUSINESS ANALYSIS', '⚡', 'FRONTEND ARCHITECTURE', '⚡', 'DATABASE DESIGN', '⚡',
 ]
 
@@ -137,10 +137,6 @@ export default function Hero({ onSelectPage }) {
               <div className="flex items-center justify-between border-b border-[var(--prophet-border-muted)] pb-2">
                 <span className="font-bold text-[var(--prophet-ink-muted)]">TITLE</span>
                 <span className="font-bold text-[var(--prophet-ink)] text-right">Cloud / DevOps & BA</span>
-              </div>
-              <div className="flex items-center justify-between border-b border-[var(--prophet-border-muted)] pb-2">
-                <span className="font-bold text-[var(--prophet-ink-muted)]">LOCATION</span>
-                <span className="font-bold text-[var(--prophet-ink)] text-right">Open to Bengaluru / Coimbatore</span>
               </div>
               <div className="flex items-center justify-between border-b border-[var(--prophet-border-muted)] pb-2">
                 <span className="font-bold text-[var(--prophet-ink-muted)]">STATUS</span>
